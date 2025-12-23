@@ -1,0 +1,37 @@
+ vertexShader: `
+      varying vec2 vUv;
+
+      uniform float uTime;
+      uniform vec2 uMouse;
+      uniform float uStrength;
+
+      void main() {
+        vUv = uv;
+
+        vec3 pos = position;
+
+        // Distance from mouse
+        float dist = distance(uv, uMouse);
+
+        // Smooth curve falloff
+        float curve = smoothstep(1., 0.0, dist);
+
+        // Curve push (Z axis)
+        pos.z += curve * uStrength;
+
+        // Soft organic motion
+        pos.z += sin(uTime + uv.x * 6.0) * 0.2;
+
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+      }
+    `,
+
+    /* ---------- FRAGMENT SHADER ---------- */
+    fragmentShader: `
+      varying vec2 vUv;
+      uniform sampler2D uTexture;
+
+      void main() {
+        gl_FragColor = texture2D(uTexture, vUv);
+      }
+    `
